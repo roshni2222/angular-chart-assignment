@@ -1,0 +1,51 @@
+<div class="chart-container">
+  <h2>{{ chartOptions.title }}</h2>
+
+  <div [ngSwitch]="chartOptions.type">
+
+    <!-- COLUMN -->
+    <div *ngSwitchCase="'column'" class="column-chart">
+      <div class="bar-wrapper"
+           *ngFor="let item of chartOptions.series">
+
+        <div class="bar"
+             [style.height.px]="(item.value / maxValue) * 250"
+             [style.background]="item.color">
+          {{ item.value }}
+        </div>
+
+        <div class="label">{{ item.name }}</div>
+      </div>
+    </div>
+
+    <!-- LINE -->
+    <div *ngSwitchCase="'line'" class="line-chart">
+      <div class="line-wrapper" *ngFor="let item of chartOptions.series">
+
+        <div
+          class="line-bar"
+          [style.height.px]="(item.value / maxValue) * 250"
+          [style.background]="item.color">
+
+          <span class="point-value">{{ item.value }}</span>
+
+        </div>
+
+        <div class="label">{{ item.name }}</div>
+
+      </div>
+    </div>
+
+ <!-- PIE -->
+<div *ngSwitchCase="'pie'" class="pie-chart">
+
+  <div class="pie" [style.background]="pieGradient"></div>
+
+  <div class="pie-labels">
+    <div *ngFor="let item of chartOptions.series" class="pie-label">
+      <span class="color-box" [style.background]="item.color"></span>
+      {{ item.name }} - {{ item.value }}
+    </div>
+  </div>
+
+</div>
